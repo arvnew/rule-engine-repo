@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Management</title>
+    <link rel="stylesheet" href="styles/themes.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/sidebar.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Placeholder (Will be same as others) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                    </svg>
+                    <span>MLG IoT Platform</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <!-- Analytics Group -->
+                <div class="nav-group">
+                    <div class="nav-label">Dashboards</div>
+                    <a href="business-dashboard.html?view=exec" class="nav-item">Executive View</a>
+                    <a href="business-dashboard.html?view=tech" class="nav-item">Technical View</a>
+                    <a href="business-dashboard.html?view=grid" class="nav-item">Grid Operations</a>
+                    <a href="business-dashboard.html?view=maint" class="nav-item">Maintenance</a>
+                    <a href="business-dashboard.html?view=sust" class="nav-item">Sustainability</a>
+                    <a href="business-dashboard.html?view=maint" class="nav-item">Maintenance</a>
+                    <a href="business-dashboard.html?view=sust" class="nav-item">Sustainability</a>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-label">Analytics Tools</div>
+                    <a href="index.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        Telemetry Explorer
+                    </a>
+                    <a href="formula-builder.html" class="nav-item">Metric Builder</a>
+                    <a href="enrichment.html" class="nav-item">Enrichment Rules</a>
+                </div>
+
+                <!-- Assets Group -->
+                <div class="nav-group">
+                    <div class="nav-label">Asset Management</div>
+                    <a href="assets.html?type=types" class="nav-item" id="link-types">Device Types</a>
+                    <a href="assets.html?type=devices" class="nav-item" id="link-devices">Devices</a>
+                    <a href="assets.html?type=sources" class="nav-item" id="link-sources">Data Sources</a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2 id="page-title">Asset Management</h2>
+                <div class="header-actions">
+                    <div
+                        style="width:32px; height:32px; border-radius:50%; background:#3b82f6; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:bold;">
+                        AS</div>
+                </div>
+            </header>
+
+            <div class="page-content-scroll">
+                <div class="app-container" style="max-width: 1200px;">
+                    <div class="card">
+                        <div class="flex-row"
+                            style="justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h2 id="table-title">Assets</h2>
+                            <button class="btn-primary" style="width: auto;">+ Add New</button>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead id="table-head"></thead>
+                                <tbody id="table-body"></tbody>
+                            </table>
+                        </div>
+                        <div style="padding: 1rem; color: var(--text-secondary); font-size: 0.9rem; text-align: right;">
+                            Showing <span id="row-count">0</span> items
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/mock-generator.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const type = urlParams.get('type') || 'devices';
+
+            // Highlight Sidebar
+            if (type === 'types') document.getElementById('link-types').classList.add('active');
+            if (type === 'devices') document.getElementById('link-devices').classList.add('active');
+            if (type === 'sources') document.getElementById('link-sources').classList.add('active');
+
+            renderTable(type);
+        });
+
+        function renderTable(type) {
+            const head = document.getElementById('table-head');
+            const body = document.getElementById('table-body');
+            const title = document.getElementById('page-title');
+            const tableTitle = document.getElementById('table-title');
+
+            let headers = [];
+            let data = [];
+
+            if (type === 'types') {
+                title.innerText = 'Device Types';
+                tableTitle.innerText = 'All Device Models';
+                headers = ['ID', 'Model Name', 'Protocol', 'Description', 'Action'];
+                // Mock Data
+                data = [
+                    ['DT-001', 'Solar Panel Standard', 'Modbus TCP', 'Standard 150kW Solar Panel', 'Edit'],
+                    ['DT-002', 'Wind Turbine X1', 'MQTT', 'Offshore Wind Turbine', 'Edit'],
+                    ['DT-003', 'Smart Meter V2', 'HTTP/REST', 'Residential Smart Meter', 'Edit'],
+                    ['DT-004', 'Battery Storage', 'Modbus RTU', '500kWh Battery Pack', 'Edit']
+                ];
+            } else if (type === 'devices') {
+                title.innerText = 'Devices';
+                tableTitle.innerText = 'Registered Devices';
+                headers = ['ID', 'Device Name', 'Type', 'Status', 'Last Seen', 'Action'];
+                // Mock Data
+                data = [
+                    ['SP-001', 'Solar Panel Array A', 'Solar Panel', 'Online', '2 mins ago', 'Manage'],
+                    ['SP-002', 'Solar Panel Array B', 'Solar Panel', 'Online', '5 mins ago', 'Manage'],
+                    ['WT-101', 'Wind Turbine North', 'Wind Turbine', 'Maintenance', '1 hour ago', 'Manage'],
+                    ['SM-550', 'Main Meter', 'Smart Meter', 'Online', 'Just now', 'Manage']
+                ];
+            } else if (type === 'sources') {
+                title.innerText = 'Data Sources';
+                tableTitle.innerText = 'Ingestion Endpoints';
+                headers = ['ID', 'Source Name', 'Type', 'Endpoint', 'Status', 'Action'];
+                data = [
+                    ['SRC-1', 'Azure IoT Hub', 'Cloud', 'mlg-iot.azure-devices.net', 'Active', 'Config'],
+                    ['SRC-2', 'Local Gateway', 'Edge', '192.168.1.100:8080', 'Active', 'Config'],
+                    ['SRC-3', 'Simulation Engine', 'Virtual', 'Internal Process', 'Running', 'Config']
+                ];
+            }
+
+            // Render Header
+            let headRow = '<tr>';
+            headers.forEach(h => headRow += `<th>${h}</th>`);
+            headRow += '</tr>';
+            head.innerHTML = headRow;
+
+            // Render Body
+            let bodyHTML = '';
+            data.forEach(row => {
+                bodyHTML += '<tr>';
+                row.forEach((cell, idx) => {
+                    if (idx === row.length - 1) {
+                        bodyHTML += `<td><a href="#" style="color:var(--primary-color)">${cell}</a></td>`;
+                    } else if (cell === 'Online' || cell === 'Active') {
+                        bodyHTML += `<td><span style="color:#22c55e; font-weight:600;">● ${cell}</span></td>`;
+                    } else if (cell === 'Maintenance') {
+                        bodyHTML += `<td><span style="color:#f59e0b; font-weight:600;">● ${cell}</span></td>`;
+                    } else {
+                        bodyHTML += `<td>${cell}</td>`;
+                    }
+                });
+                bodyHTML += '</tr>';
+            });
+            body.innerHTML = bodyHTML;
+            document.getElementById('row-count').innerText = data.length;
+        }
+    </script>
+</body>
+
+</html>

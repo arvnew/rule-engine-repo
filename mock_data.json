@@ -1,0 +1,42 @@
+[
+  {
+    "time": "2026-02-18T10:00:00Z",
+    "deviceId": "D1",
+    "region": "East",
+    "field": "speed",
+    "aggregation": "avg",
+    "value": 60
+  },
+  {
+    "time": "2026-02-18T10:05:00Z",
+    "deviceId": "D1",
+    "region": "East",
+    "field": "speed",
+    "aggregation": "avg",
+    "value": 65
+  },
+  {
+    "time": "2026-02-18T10:00:00Z",
+    "deviceId": "D2",
+    "region": "West",
+    "field": "speed",
+    "aggregation": "avg",
+    "value": 70
+  },
+  {
+    "time": "2026-02-18T10:05:00Z",
+    "deviceId": "D2",
+    "region": "West",
+    "field": "temperature",
+    "aggregation": "avg",
+    "value": 22.5
+  },
+    {
+    "time": "2026-02-18T10:00:00Z",
+    "deviceId": "D1",
+    "region": "East",
+    "field": "temperature",
+    "aggregation": "avg",
+    "value": 20
+  }
+]

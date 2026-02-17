@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Executive Dashboard</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/themes.css">
+    <link rel="stylesheet" href="styles/sidebar.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- New Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                    </svg>
+                    <span>MLG IoT Platform</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <!-- Analytics Group -->
+                <div class="nav-group">
+                    <div class="nav-label">Dashboards</div>
+                    <a href="business-dashboard.html?view=exec" class="nav-item" id="nav-exec">Executive View</a>
+                    <a href="business-dashboard.html?view=tech" class="nav-item" id="nav-tech">Technical View</a>
+                    <a href="business-dashboard.html?view=grid" class="nav-item" id="nav-grid">Grid Operations</a>
+                    <a href="business-dashboard.html?view=maint" class="nav-item" id="nav-maint">Maintenance</a>
+                    <a href="business-dashboard.html?view=sust" class="nav-item" id="nav-sust">Sustainability</a>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-label">Analytics Tools</div>
+                    <a href="index.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        Telemetry Explorer
+                    </a>
+                </div>
+
+                <!-- Config Group -->
+                <div class="nav-group">
+                    <div class="nav-label">Configuration</div>
+                    <a href="formula-builder.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                        Metric Builder
+                    </a>
+                    <a href="enrichment.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                        Enrichment Rules
+                    </a>
+                </div>
+
+                <!-- Assets Group (Mock) -->
+                <div class="nav-group">
+                    <div class="nav-label">Assets</div>
+                    <a href="#" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                        Device Types
+                    </a>
+                    <a href="#" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14"></path>
+                            <path d="M12 5l7 7-7 7"></path>
+                        </svg>
+                        Devices <span class="badge-count">12</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                        </svg>
+                        Data Sources
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Business Dashboard</h2>
+                <div class="header-actions">
+                    <button id="theme-toggle" class="btn-icon">
+                        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" style="display:none;">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                    <div
+                        style="width:32px; height:32px; border-radius:50%; background:#3b82f6; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:bold;">
+                        AS</div>
+                </div>
+            </header>
+
+            <div class="page-content-scroll">
+                <main class="page-container" style="max-width: 1400px;">
+                    <div class="filter-bar"
+                        style="display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: center; background: var(--bg-card); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
+                        <div class="filter-group" style="display: flex; gap: 0.5rem; align-items: center;">
+                            <label for="date-start" style="font-weight: 500; font-size: 0.9rem;">Start:</label>
+                            <input type="datetime-local" id="date-start" class="form-control"
+                                style="padding: 0.4rem; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-main); color: var(--text-primary);">
+                        </div>
+                        <div class="filter-group" style="display: flex; gap: 0.5rem; align-items: center;">
+                            <label for="date-end" style="font-weight: 500; font-size: 0.9rem;">End:</label>
+                            <input type="datetime-local" id="date-end" class="form-control"
+                                style="padding: 0.4rem; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-main); color: var(--text-primary);">
+                        </div>
+                        <button id="btn-reset-filters" class="btn-secondary" style="margin-left: auto;">Reset
+                            Filters</button>
+                    </div>
+
+                    <!-- Phase 7: Executive Summary Layer -->
+                    <div id="kpi-container" class="kpi-grid">
+                        <!-- Dynamically populated Phase 7 KPIs -->
+                    </div>
+
+                    <!-- Charts Section (Executive View) -->
+                    <div class="charts-grid"
+                        style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                        <div class="card" style="height: 400px; padding: 10px;">
+                            <!-- Canvas needs a container to manage size -->
+                            <div style="width: 100%; height: 100%; position: relative;">
+                                <canvas id="main-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card" style="height: 400px; padding: 10px;">
+                            <div style="width: 100%; height: 100%; position: relative;">
+                                <canvas id="secondary-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visualization / Table -->
+                    <div class="card">
+                        <div class="flex-row"
+                            style="justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h2>Business Performance Report</h2>
+                            <div class="btn-group">
+                                <button id="btn-toggle-view" class="btn-secondary">Technical View</button>
+                                <button id="btn-export" class="btn-primary">Export CSV</button>
+                            </div>
+                        </div>
+
+                        <div class="table-wrapper"
+                            style="max-height: 600px; overflow: auto; border: 1px solid var(--border-color); border-radius: 4px;">
+                            <table id="dashboard-table">
+                                <thead>
+                                    <tr>
+                                        <th>Loading...</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </main>
+    </div>
+
+    <!-- Phase 6 & 7 Logic -->
+    <script src="scripts/storage-manager.js"></script>
+    <script src="scripts/simple-charts.js"></script>
+    <script src="scripts/ui-renderer.js"></script>
+    <script src="scripts/business-dashboard.js"></script>
+</body>
+
+</html>
